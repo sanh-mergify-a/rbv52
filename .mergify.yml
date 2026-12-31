@@ -1,26 +1,10 @@
 merge_protections_settings:
-  auto_merge_conditions: true
+  auto_merge_conditions:
+    - author = mergify[bot]
+    - head ~= ^mergify/bp/
 
 merge_protections:
-  - name: code needs a review
-    if:
-      - base = main
-      - files ~= ^(?!docs/)
-    success_conditions:
-      - "#approved-reviews-by >= 1"
   - name: ci
-    if:
-      - base = main
+    if: true
     success_conditions:
       - check-success = ci
-
-pull_request_rules:
-  - name: backport docs changes to release
-    conditions:
-      - base = main
-      - files ~= ^docs/
-      - -files ~= ^(?!docs/)
-    actions:
-      backport:
-        branches:
-          - release
